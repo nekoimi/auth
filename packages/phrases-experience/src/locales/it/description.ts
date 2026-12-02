@@ -1,4 +1,5 @@
 const description = {
+  unified_account: 'Un account per tutti i servizi SakuraIO.',
   email: 'email',
   phone_number: 'numero di telefono',
   username: 'username',

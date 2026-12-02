@@ -18,6 +18,8 @@ export type Props = {
   readonly thirdPartyLogo?: Nullable<string>;
   readonly headline?: TFuncKey;
   readonly headlineInterpolation?: Record<string, unknown>;
+  readonly description?: TFuncKey;
+  readonly isSplitLayout?: boolean;
 };
 
 const BrandingHeader = ({
@@ -25,6 +27,8 @@ const BrandingHeader = ({
   thirdPartyLogo,
   headline,
   headlineInterpolation,
+  description,
+  isSplitLayout = false,
   className,
 }: Props) => {
   const { theme } = useContext(PageContext);
@@ -40,7 +44,7 @@ const BrandingHeader = ({
   const shouldConnectSvg = Boolean(thirdPartyLogo && logo);
 
   return (
-    <div className={classNames(styles.container, className)}>
+    <div className={classNames(styles.container, isSplitLayout && styles.splitLayout, className)}>
       {shouldShowLogo && (
         <div className={styles.logoWrapper}>
           {thirdPartyLogo &&
@@ -66,6 +70,11 @@ const BrandingHeader = ({
         <div className={styles.headline}>
           <DynamicT forKey={headline} interpolation={headlineInterpolation} />
         </div>
+      )}
+      {description && (
+        <p className={styles.description}>
+          <DynamicT forKey={description} />
+        </p>
       )}
     </div>
   );

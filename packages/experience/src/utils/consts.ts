@@ -4,4 +4,5 @@ export const layoutClassNames = Object.freeze({
   customContent: 'logto_custom-content',
   signature: 'logto_signature',
   brandingHeader: 'logto_branding-header',
+  splitLayout: 'logto_split-layout',
 });
