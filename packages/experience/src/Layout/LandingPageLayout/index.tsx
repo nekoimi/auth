@@ -6,6 +6,7 @@ import { useContext } from 'react';
 
 import PageContext from '@/Providers/PageContextProvider/PageContext';
 import BrandingHeader from '@/components/BrandingHeader';
+import { isDevFeaturesEnabled } from '@/constants/env';
 import { getBrandingLogoUrl } from '@/shared/utils/logo';
 import { layoutClassNames } from '@/utils/consts';
 
@@ -34,19 +35,32 @@ const LandingPageLayout = ({ children, title, titleInterpolation, thirdPartyBran
     branding,
   } = experienceSettings;
 
+  // Unified sign-in experience: keep the responsive brand-and-form layout together for release.
+  const isSplitLayoutEnabled =
+    isDevFeaturesEnabled &&
+    (title === 'description.sign_in_to_your_account' ||
+      title === 'description.create_your_account');
+
   return (
-    <FirstScreenLayout pageMeta={{ titleKey: title, titleKeyInterpolation: titleInterpolation }}>
+    <FirstScreenLayout
+      pageMeta={{ titleKey: title, titleKeyInterpolation: titleInterpolation }}
+      className={classNames(
+        isSplitLayoutEnabled && [styles.splitLayout, layoutClassNames.splitLayout]
+      )}
+    >
       <BrandingHeader
         className={classNames(styles.header, layoutClassNames.brandingHeader)}
         headline={title}
         headlineInterpolation={titleInterpolation}
+        isSplitLayout={isSplitLayoutEnabled}
+        description={isSplitLayoutEnabled ? 'description.unified_account' : undefined}
         logo={getBrandingLogoUrl({ theme, branding, isDarkModeEnabled })}
         thirdPartyLogo={
           thirdPartyBranding &&
           getBrandingLogoUrl({ theme, branding: thirdPartyBranding, isDarkModeEnabled })
         }
       />
-      {children}
+      {isSplitLayoutEnabled ? <div className={styles.form}>{children}</div> : children}
     </FirstScreenLayout>
   );
 };

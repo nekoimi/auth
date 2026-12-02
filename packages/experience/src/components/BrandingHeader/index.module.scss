@@ -40,6 +40,10 @@ $logo-max-width: 160px;
   @include _.multi-line-ellipsis(2);
 }
 
+.description {
+  display: none;
+}
+
 :global(body.mobile) {
   .container {
     height: 15vh;
@@ -63,5 +67,44 @@ $logo-max-width: 160px;
 
   .headline {
     font: var(--font-title-2);
+  }
+
+  @supports selector(:has(*)) {
+    @media only screen and (min-width: 900px) {
+      .splitLayout {
+        align-items: flex-start;
+        min-width: 0;
+
+        .logoWrapper {
+          flex-wrap: wrap;
+          gap: _.unit(3) 0;
+          max-width: 100%;
+          margin-bottom: _.unit(8);
+        }
+
+        .logo {
+          max-width: 100%;
+          object-position: left center;
+        }
+
+        .headline {
+          display: block;
+          overflow: visible;
+          font-size: 32px;
+          font-weight: 500;
+          line-height: 1.4;
+          text-align: start;
+          -webkit-line-clamp: unset;
+        }
+
+        .description {
+          display: block;
+          margin: _.unit(5) 0 0;
+          color: var(--color-type-secondary);
+          font: var(--font-body-1);
+          line-height: 1.8;
+        }
+      }
+    }
   }
 }

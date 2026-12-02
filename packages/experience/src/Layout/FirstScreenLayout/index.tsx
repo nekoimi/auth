@@ -1,3 +1,4 @@
+import classNames from 'classnames';
 import { type ReactNode, useContext } from 'react';
 
 import PageContext from '@/Providers/PageContextProvider/PageContext';
@@ -9,16 +10,17 @@ import styles from './index.module.scss';
 type Props = {
   readonly children: ReactNode;
   readonly pageMeta: PageMetaProps;
+  readonly className?: string;
 };
 
-const FirstScreenLayout = ({ children, pageMeta }: Props) => {
+const FirstScreenLayout = ({ children, pageMeta, className }: Props) => {
   const { platform } = useContext(PageContext);
 
   return (
     <>
       <PageMeta {...pageMeta} />
       {platform === 'web' && <div className={styles.placeholderTop} />}
-      <div className={styles.wrapper}>{children}</div>
+      <div className={classNames(styles.wrapper, className)}>{children}</div>
       {platform === 'web' && <div className={styles.placeholderBottom} />}
     </>
   );

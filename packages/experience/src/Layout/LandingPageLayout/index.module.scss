@@ -1,9 +1,8 @@
 @use '@/shared/scss/underscore' as _;
 
-.wrapper {
-  @include _.full-page;
+.form {
   @include _.flex-column(normal, normal);
-  @include _.full-width;
+  min-width: 0;
 
   > *:last-child {
     margin-bottom: 0;
@@ -18,19 +17,24 @@
 }
 
 :global(body.desktop) {
-  .wrapper {
-    padding: _.unit(6) 0;
-  }
-
   .header {
     margin-bottom: _.unit(6);
   }
 
-  .placeholderTop {
-    flex: 3;
-  }
+  @supports selector(:has(*)) {
+    @media only screen and (min-width: 900px) {
+      .splitLayout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+        column-gap: _.unit(16);
+        max-width: none;
+        padding: 0;
+      }
 
-  .placeholderBottom {
-    flex: 5;
+      .splitLayout .header {
+        margin-bottom: 0;
+      }
+    }
   }
 }

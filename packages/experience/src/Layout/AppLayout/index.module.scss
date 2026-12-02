@@ -28,10 +28,6 @@
     position: relative;
     background: var(--color-bg-body);
   }
-
-  .signature {
-    margin: _.unit(10) 0 _.unit(2);
-  }
 }
 
 :global(body.desktop) {
@@ -49,18 +45,27 @@
     box-shadow: var(--color-shadow-2);
   }
 
-  .signature {
-    position: absolute;
-    bottom: 0;
-    transform: translateY(calc(100% + _.unit(7)));
-    // Have to use padding instead of margin. Overflow margin spacing will be ignored by the browser.
-    padding-bottom: _.unit(7);
-  }
-
   @media only screen and (max-width: 580px) {
     .main {
       align-self: stretch;
       width: auto;
+    }
+  }
+
+  // Browsers without :has() keep the compact, single-column layout.
+  @supports selector(:has(*)) {
+    .container:has(:global(.logto_split-layout)) {
+      background: var(--color-neutral-95);
+    }
+
+    @media only screen and (min-width: 900px) {
+      .main:has(:global(.logto_split-layout)) {
+        width: min(1040px, 100%);
+        min-height: 520px;
+        padding: _.unit(14) _.unit(12);
+        border-radius: 28px;
+        box-shadow: none;
+      }
     }
   }
 }
